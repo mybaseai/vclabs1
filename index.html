@@ -3,27 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ascend Marketing — Powering the Next Generation of Web3 Brands</title>
+    <title>Ascend — Powering the Next Generation of Web3 Brands</title>
+    <meta name="description" content="Ascend powers the growth of next-gen Web3 brands.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #ffffff; }
-        .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
-        .nav-logo { font-size: 24px; font-weight: 700; }
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { color: #ffffff; text-decoration: none; font-size: 14px; }
-        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
-        .hero h1 { font-size: 64px; font-weight: 700; margin-bottom: 20px; max-width: 800px; }
-        .hero p { font-size: 18px; color: #888; max-width: 600px; margin-bottom: 30px; }
-        .btn { display: inline-block; padding: 12px 24px; background: #ffffff; color: #0a0a0a; border-radius: 8px; font-weight: 600; text-decoration: none; }
-        .section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
-        .section h2 { font-size: 48px; margin-bottom: 20px; }
-        .section p { font-size: 18px; color: #888; line-height: 1.6; }
-        .clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px; text-align: center; margin-top: 40px; }
-        .client-logo { font-size: 24px; color: #888; }
-        .footer { padding: 40px; text-align: center; color: #888; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #06040A; color: #ffffff; overflow-x: hidden; }
+
+        /* Smooth scroll with Lenis-like behavior */
+        html.lenis { height: auto; }
+        html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis="stop"] { pointer-events: none; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes spiralSpin {
+            from { transform: rotate(0deg) scale(1); }
+            to { transform: rotate(360deg) scale(1.1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        @keyframes scrollReveal {
+            from { opacity: 0; transform: translateY(60px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes spiralFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(5px, -10px) rotate(5deg); }
+            50% { transform: translate(-5px, -20px) rotate(-5deg); }
+            75% { transform: translate(10px, -10px) rotate(3deg); }
+        }
+        @keyframes bloomPulse {
+            0%, 100% { opacity: 0.3; filter: blur(20px); }
+            50% { opacity: 0.6; filter: blur(30px); }
+        }
+
+        .animate-in { animation-fill-mode: forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 40px;
+            background: rgba(6, 4, 10, 0.8);
+            backdrop-filter: blur(20px);
+            animation: fadeIn 1s ease-out;
+        }
+        .nav-logo {
+            font-size: 20px; font-weight: 700; color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.7); text-decoration: none;
+            font-size: 14px; font-weight: 400; transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-link:hover { color: #ffffff; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 1px; background: #ffffff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-cta {
+            padding: 10px 20px; background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 100px; color: #ffffff; font-size: 14px;
+            font-weight: 500; text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .nav-cta:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 120px 20px 80px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at center, rgba(120, 80, 255, 0.08) 0%, transparent 70%);
+            animation: spiralSpin 20s linear infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(120, 80, 255, 0.06) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; }
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 80px); font-weight: 700;
+            line-height: 1.1; letter-spacing: -2px; margin-bottom: 24px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(120, 80, 255, 0.9) 50%, #ffffff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 6s ease infinite;
+        }
+        .hero p {
+            font-size: clamp(16px, 2vw, 20px); color: rgba(255, 255, 255, 0.6);
+            max-width: 600px; margin: 0 auto 32px; line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 14px 32px; background: #ffffff; color: #06040A;
+            border-radius: 100px; font-size: 16px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.15);
+        }
+        .hero-cta svg { width: 16px; height: 16px; }
+
+        /* Section Styles */
+        .section {
+            padding: 120px 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .section-label {
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 2px; color: rgba(120, 80, 255, 0.8);
+            margin-bottom: 16px;
+        }
+        .section h2 {
+            font-size: clamp(32px, 5vw, 56px); font-weight: 700;
+            line-height: 1.15; letter-spacing: -1.5px; margin-bottom: 32px;
+            max-width: 800px;
+        }
+        .section p {
+            font-size: 18px; color: rgba(255, 255, 255, 0.6);
+            line-height: 1.7; max-width: 700px; margin-bottom: 24px;
+        }
+        .section-cta {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px; background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 100px; color: #ffffff; font-size: 15px;
+            font-weight: 500; text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .section-cta:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Clients Grid */
+        .clients-section {
+            padding: 80px 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .clients-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 40px; margin-top: 60px;
+        }
+        .client-item {
+            display: flex; align-items: center; justify-content: center;
+            padding: 32px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px; transition: all 0.3s ease;
+        }
+        .client-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(120, 80, 255, 0.3);
+            transform: translateY(-4px);
+        }
+        .client-name {
+            font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* Divider */
+        .divider {
+            width: 100%; max-width: 1200px; margin: 0 auto;
+            height: 1px; background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 120px 40px; max-width: 800px; margin: 0 auto;
+            text-align: center;
+        }
+        .contact-email {
+            display: inline-block; margin-top: 24px;
+            font-size: clamp(20px, 3vw, 32px); font-weight: 500;
+            color: rgba(255, 255, 255, 0.7); text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .contact-email:hover { color: #ffffff; }
+
+        /* Footer */
+        .footer {
+            padding: 40px; text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .footer p { color: rgba(255, 255, 255, 0.4); font-size: 14px; }
+
+        /* Scroll animation trigger */
+        .scroll-reveal {
+            opacity: 0;
+            animation: scrollReveal 0.8s ease-out forwards;
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 36px; }
-            .section h2 { font-size: 32px; }
+            .nav { padding: 16px 24px; }
+            .nav-links { gap: 20px; }
+            .section { padding: 80px 24px; }
+            .clients-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .client-item { padding: 24px; }
+        }
+        @media (max-width: 480px) {
+            .clients-grid { grid-template-columns: 1fr 1fr; }
         }
     </style>
 </head>
@@ -31,47 +263,66 @@
     <nav class="nav">
         <div class="nav-logo">Ascend.</div>
         <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#clients">Clients</a>
-            <a href="#contact">Contact</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#clients" class="nav-link">Clients</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#contact" class="nav-cta">Get in Touch</a>
         </div>
     </nav>
 
     <section class="hero">
-        <h1>Powering the next generation of web3 brands.</h1>
-        <p>We help blockchain, crypto, NFT, and DeFi projects grow through community-first strategy, creative campaigns, and cutting-edge digital marketing.</p>
-        <a href="#contact" class="btn">Get in Touch</a>
-    </section>
-
-    <section class="section" id="about">
-        <h2>OUR AGENCY</h2>
-        <p>We specialize in marketing for the decentralized world. From launching token campaigns to building loyal communities, we connect Web3 projects with the audiences that matter most.</p>
-    </section>
-
-    <section class="section" id="clients">
-        <h2>Trusted by Leading Innovators in Web3.</h2>
-        <p>We partner with forward-thinking startups, protocols, marketplaces, and metaverse brands shaping the future of the internet.</p>
-        <div class="clients">
-            <div class="client-logo">Animoca</div>
-            <div class="client-logo">Sandbox</div>
-            <div class="client-logo">Monad</div>
-            <div class="client-logo">Blur</div>
-            <div class="client-logo">Immutable</div>
-            <div class="client-logo">Layer1</div>
-            <div class="client-logo">Abstract</div>
-            <div class="client-logo">Bi-Tap</div>
+        <div class="hero-content">
+            <h1><span>Powering the next generation of web3 brands.</span></h1>
+            <p>We help blockchain, crypto, NFT, and DeFi projects grow through community-first strategy, creative campaigns, and cutting-edge digital marketing.</p>
+            <a href="#about" class="hero-cta">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
         </div>
     </section>
 
-    <section class="section" id="contact">
-        <h2>Ready to ascend your web3 project?</h2>
+    <div class="divider"></div>
+
+    <section class="section" id="about">
+        <div class="section-label">Our Agency</div>
+        <h2>We specialize in marketing for the decentralized world.</h2>
+        <p>From launching token campaigns to building loyal communities, we connect Web3 projects with the audiences that matter most.</p>
+        <a href="#contact" class="section-cta">
+            Get Started
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="clients-section" id="clients">
+        <div class="section-label">Clients</div>
+        <h2 style="font-size: clamp(28px, 4vw, 48px);">Trusted by Leading Innovators in Web3.</h2>
+        <p>We partner with forward-thinking startups, protocols, marketplaces, and metaverse brands shaping the future of the internet. Whether you're launching your first project or scaling globally, our clients rely on us to turn attention into adoption.</p>
+
+        <div class="clients-grid">
+            <div class="client-item"><span class="client-name">Animoca</span></div>
+            <div class="client-item"><span class="client-name">Sandbox</span></div>
+            <div class="client-item"><span class="client-name">Monad</span></div>
+            <div class="client-item"><span class="client-name">Blur</span></div>
+            <div class="client-item"><span class="client-name">Immutable</span></div>
+            <div class="client-item"><span class="client-name">Layer1</span></div>
+            <div class="client-item"><span class="client-name">Abstract</span></div>
+            <div class="client-item"><span class="client-name">Bi-Tap</span></div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="contact-section" id="contact">
+        <div class="section-label">Contact</div>
+        <h2 style="font-size: clamp(28px, 4vw, 48px);">Ready to ascend your web3 project?</h2>
         <p>Speak to your new marketing team today.</p>
-        <a href="mailto:contact@ascendmarketing.xyz" class="btn">Get in Touch</a>
+        <a href="mailto:contact@ascendmarketing.xyz" class="contact-email">contact@ascendmarketing.xyz</a>
     </section>
 
     <footer class="footer">
-        <p>© 2026 Ascend Marketing. All rights reserved.</p>
-        <p>contact@ascendmarketing.xyz</p>
+        <p>&copy; 2026 Ascend Marketing. All rights reserved.</p>
     </footer>
 </body>
 </html>
