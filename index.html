@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ascend — Powering the Next Generation of Web3 Brands</title>
-    <meta name="description" content="Ascend powers the growth of next-gen Web3 brands.">
+    <title>The VC Lab — Every VC Needs Their Own Labs Product</title>
+    <meta name="description" content="We build your Labs product so your portfolio founders don't have to. Deploy custom-built solutions directly to your startups to accelerate growth, reduce burn, and own your edge.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -30,12 +30,30 @@
             0%, 100% { opacity: 0.7; }
             50% { opacity: 1; }
         }
-        @keyframes scrollReveal {
-            from { opacity: 0; transform: translateY(60px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(120, 80, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(120, 80, 255, 0.6); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
         }
 
         .animate-in { animation-fill-mode: forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
 
         .nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -45,7 +63,7 @@
             backdrop-filter: blur(20px);
             animation: fadeIn 1s ease-out;
         }
-        .nav-logo { font-size: 20px; font-weight: 700; }
+        .nav-logo { font-size: 20px; font-weight: 700; color: #ffffff; }
         .nav-links { display: flex; gap: 32px; align-items: center; }
         .nav-link {
             color: rgba(255, 255, 255, 0.7); text-decoration: none;
@@ -60,14 +78,14 @@
         }
         .nav-link:hover::after { width: 100%; }
         .nav-cta {
-            padding: 10px 20px; background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px; background: rgba(120, 80, 255, 0.3);
+            border: 1px solid rgba(120, 80, 255, 0.5);
             border-radius: 100px; color: #ffffff; font-size: 14px;
             font-weight: 500; text-decoration: none; transition: all 0.3s ease;
         }
         .nav-cta:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(120, 80, 255, 0.5);
+            border-color: rgba(120, 80, 255, 0.8);
         }
 
         .hero {
@@ -76,19 +94,27 @@
             padding: 120px 20px 80px; position: relative; overflow: hidden;
         }
         .hero::before {
-            content: ''; position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: url('assets/images/overlay.webp') center/cover no-repeat;
-            opacity: 0.3;
-            animation: pulse 8s ease-in-out infinite;
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at center, rgba(120, 80, 255, 0.08) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite;
         }
         .hero::after {
             content: ''; position: absolute; top: 0; left: 0;
             width: 100%; height: 100%;
-            background: url('assets/images/overlay2.webp') center/cover no-repeat;
-            opacity: 0.2;
+            background: url('assets/images/overlay.webp') center/cover no-repeat;
+            opacity: 0.15;
+            animation: pulse 8s ease-in-out infinite;
         }
         .hero-content { position: relative; z-index: 2; max-width: 900px; }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; margin-bottom: 24px;
+            background: rgba(120, 80, 255, 0.15); border: 1px solid rgba(120, 80, 255, 0.3);
+            border-radius: 100px; font-size: 12px; font-weight: 600;
+            color: rgba(120, 80, 255, 0.9); text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeIn 1s ease-out 0.1s both;
+        }
         .hero h1 {
             font-size: clamp(40px, 7vw, 80px); font-weight: 700;
             line-height: 1.1; letter-spacing: -2px; margin-bottom: 24px;
@@ -102,21 +128,25 @@
             animation: gradientShift 6s ease infinite;
         }
         .hero p {
-            font-size: clamp(16px, 2vw, 20px); color: rgba(255, 255, 255, 0.6);
-            max-width: 600px; margin: 0 auto 32px; line-height: 1.6;
+            font-size: clamp(16px, 2vw, 22px); color: rgba(255, 255, 255, 0.6);
+            max-width: 700px; margin: 0 auto 32px; line-height: 1.6;
             animation: fadeInUp 1s ease-out 0.4s both;
         }
         .hero-cta {
             display: inline-flex; align-items: center; gap: 12px;
-            padding: 14px 32px; background: #ffffff; color: #06040A;
-            border-radius: 100px; font-size: 16px; font-weight: 600;
-            text-decoration: none; transition: all 0.3s ease;
+            padding: 14px 32px; background: rgba(120, 80, 255, 0.3);
+            border: 1px solid rgba(120, 80, 255, 0.5);
+            border-radius: 100px; color: #ffffff; font-size: 16px;
+            font-weight: 600; text-decoration: none; transition: all 0.3s ease;
             animation: fadeInUp 1s ease-out 0.6s both;
         }
         .hero-cta:hover {
+            background: rgba(120, 80, 255, 0.5);
+            border-color: rgba(120, 80, 255, 0.8);
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 30px rgba(120, 80, 255, 0.2);
         }
+        .hero-cta svg { width: 16px; height: 16px; }
 
         .section {
             padding: 120px 40px; max-width: 1200px; margin: 0 auto;
@@ -135,57 +165,176 @@
             font-size: 18px; color: rgba(255, 255, 255, 0.6);
             line-height: 1.7; max-width: 700px; margin-bottom: 24px;
         }
-        .section-cta {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 14px 28px; background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 100px; color: #ffffff; font-size: 15px;
-            font-weight: 500; text-decoration: none; transition: all 0.3s ease;
-        }
-        .section-cta:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.4);
-        }
-
-        .clients-section {
-            padding: 80px 40px; max-width: 1200px; margin: 0 auto;
-        }
-        .clients-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            gap: 40px; margin-top: 60px;
-        }
-        .client-item {
-            display: flex; align-items: center; justify-content: center;
-            padding: 32px; background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px; transition: all 0.3s ease;
-        }
-        .client-item:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(120, 80, 255, 0.3);
-            transform: translateY(-4px);
-        }
-        .client-name {
-            font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.5);
-            letter-spacing: 0.5px;
-        }
-
         .divider {
             width: 100%; max-width: 1200px; margin: 0 auto;
             height: 1px; background: rgba(255, 255, 255, 0.06);
         }
 
-        .contact-section {
+        .problem-section {
+            padding: 120px 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .problem-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 40px; margin-top: 60px;
+        }
+        .problem-card {
+            padding: 40px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px; transition: all 0.3s ease;
+        }
+        .problem-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(120, 80, 255, 0.3);
+            transform: translateY(-4px);
+        }
+        .problem-icon {
+            font-size: 28px; margin-bottom: 20px;
+            color: rgba(120, 80, 255, 0.8);
+        }
+        .problem-card h3 {
+            font-size: 20px; font-weight: 600; margin-bottom: 12px;
+            color: #ffffff;
+        }
+        .problem-card p {
+            font-size: 15px; color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        .solution-section {
+            padding: 120px 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .solution-card {
+            margin-top: 60px; padding: 60px; background: rgba(120, 80, 255, 0.08);
+            border: 1px solid rgba(120, 80, 255, 0.2);
+            border-radius: 20px; text-align: center;
+        }
+        .solution-card h3 {
+            font-size: clamp(28px, 4vw, 48px); font-weight: 700;
+            margin-bottom: 24px; line-height: 1.2;
+        }
+        .solution-card h3 span {
+            background: linear-gradient(135deg, rgba(120, 80, 255, 0.9) 0%, #ffffff 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .solution-card p {
+            font-size: 18px; color: rgba(255, 255, 255, 0.6);
+            max-width: 600px; margin: 0 auto; line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 32px; margin-top: 60px;
+        }
+        .feature-card {
+            padding: 40px 32px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px; transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(120, 80, 255, 0.3);
+            transform: translateY(-4px);
+        }
+        .feature-number {
+            font-size: 32px; font-weight: 800; color: rgba(120, 80, 255, 0.6);
+            margin-bottom: 16px;
+        }
+        .feature-card h3 {
+            font-size: 18px; font-weight: 600; margin-bottom: 12px;
+            color: #ffffff;
+        }
+        .feature-card p {
+            font-size: 15px; color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        .how-it-works {
+            padding: 120px 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .steps {
+            display: flex; flex-direction: column; gap: 48px;
+            margin-top: 60px;
+        }
+        .step {
+            display: flex; gap: 32px; align-items: flex-start;
+            padding: 40px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px; transition: all 0.3s ease;
+        }
+        .step:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(120, 80, 255, 0.3);
+        }
+        .step-number {
+            flex-shrink: 0; width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(120, 80, 255, 0.2); border: 1px solid rgba(120, 80, 255, 0.4);
+            border-radius: 50%; font-size: 18px; font-weight: 700;
+            color: rgba(120, 80, 255, 0.9);
+        }
+        .step-content h3 {
+            font-size: 22px; font-weight: 600; margin-bottom: 12px;
+            color: #ffffff;
+        }
+        .step-content p {
+            font-size: 16px; color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        .use-cases {
+            padding: 120px 40px; max-width: 1200px; margin: 0 auto;
+        }
+        .use-cases-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 32px; margin-top: 60px;
+        }
+        .use-case {
+            padding: 40px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px; transition: all 0.3s ease;
+        }
+        .use-case:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(120, 80, 255, 0.3);
+            transform: translateY(-4px);
+        }
+        .use-case-icon { font-size: 28px; margin-bottom: 16px; }
+        .use-case h3 {
+            font-size: 18px; font-weight: 600; margin-bottom: 12px;
+            color: #ffffff;
+        }
+        .use-case p {
+            font-size: 15px; color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        .cta-section {
             padding: 120px 40px; max-width: 800px; margin: 0 auto;
             text-align: center;
         }
-        .contact-email {
-            display: inline-block; margin-top: 24px;
-            font-size: clamp(20px, 3vw, 32px); font-weight: 500;
-            color: rgba(255, 255, 255, 0.7); text-decoration: none;
-            transition: color 0.3s ease;
+        .cta-section h2 {
+            font-size: clamp(28px, 4vw, 48px); font-weight: 700;
+            margin-bottom: 24px;
         }
-        .contact-email:hover { color: #ffffff; }
+        .cta-section p {
+            font-size: 18px; color: rgba(255, 255, 255, 0.6);
+            max-width: 600px; margin: 0 auto 32px; line-height: 1.7;
+        }
+        .cta-button {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 16px 36px; background: rgba(120, 80, 255, 0.3);
+            border: 1px solid rgba(120, 80, 255, 0.5);
+            border-radius: 100px; color: #ffffff; font-size: 16px;
+            font-weight: 600; text-decoration: none; transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background: rgba(120, 80, 255, 0.5);
+            border-color: rgba(120, 80, 255, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(120, 80, 255, 0.2);
+        }
+        .cta-button svg { width: 16px; height: 16px; }
 
         .footer {
             padding: 40px; text-align: center;
@@ -197,31 +346,34 @@
             .nav { padding: 16px 24px; }
             .nav-links { gap: 20px; }
             .section { padding: 80px 24px; }
-            .clients-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-            .client-item { padding: 24px; }
+            .problem-grid { grid-template-columns: 1fr; gap: 16px; }
+            .features-grid { grid-template-columns: 1fr; gap: 16px; }
+            .use-cases-grid { grid-template-columns: 1fr; gap: 16px; }
         }
         @media (max-width: 480px) {
-            .clients-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { gap: 16px; }
+            .step { flex-direction: column; gap: 16px; }
         }
     </style>
 </head>
 <body>
     <nav class="nav">
-        <div class="nav-logo">Ascend.</div>
+        <div class="nav-logo">The VC Lab.</div>
         <div class="nav-links">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#clients" class="nav-link">Clients</a>
-            <a href="#contact" class="nav-link">Contact</a>
-            <a href="#contact" class="nav-cta">Get in Touch</a>
+            <a href="#problem" class="nav-link">The Problem</a>
+            <a href="#solution" class="nav-link">The Solution</a>
+            <a href="#how" class="nav-link">How It Works</a>
+            <a href="#contact" class="nav-cta">Launch Your Lab</a>
         </div>
     </nav>
 
     <section class="hero">
         <div class="hero-content">
-            <h1><span>Powering the next generation of web3 brands.</span></h1>
-            <p>We help blockchain, crypto, NFT, and DeFi projects grow through community-first strategy, creative campaigns, and cutting-edge digital marketing.</p>
-            <a href="#about" class="hero-cta">
-                Learn More
+            <div class="hero-badge">Every VC Needs One</div>
+            <h1>Your Portfolio Runs on Your Labs Product.</h1>
+            <p>We build custom-built solutions, then deploy them straight into your startups — so your portfolio founders stop buying software and start using <em>your</em> edge.</p>
+            <a href="#solution" class="hero-cta">
+                See How It Works
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
         </div>
@@ -229,46 +381,152 @@
 
     <div class="divider"></div>
 
-    <section class="section" id="about">
-        <div class="section-label">Our Agency</div>
-        <h2>We specialize in marketing for the decentralized world.</h2>
-        <p>From launching token campaigns to building loyal communities, we connect Web3 projects with the audiences that matter most.</p>
-        <a href="#contact" class="section-cta">
-            Get Started
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-    </section>
+    <section class="problem-section" id="problem">
+        <div class="section-label">The Problem</div>
+        <h2>Your VCs Are Investing — But What Are They Building?</h2>
+        <p>Every top-tier VC firm throws money at portfolio companies. But the real edge isn't capital. It's the <strong>Labs product</strong> that makes each startup move faster, burn less, and scale quicker.</p>
 
-    <div class="divider"></div>
-
-    <section class="clients-section" id="clients">
-        <div class="section-label">Clients</div>
-        <h2 style="font-size: clamp(28px, 4vw, 48px);">Trusted by Leading Innovators in Web3.</h2>
-        <p>We partner with forward-thinking startups, protocols, marketplaces, and metaverse brands shaping the future of the internet.</p>
-
-        <div class="clients-grid">
-            <div class="client-item"><span class="client-name">Animoca</span></div>
-            <div class="client-item"><span class="client-name">Sandbox</span></div>
-            <div class="client-item"><span class="client-name">Monad</span></div>
-            <div class="client-item"><span class="client-name">Blur</span></div>
-            <div class="client-item"><span class="client-name">Immutable</span></div>
-            <div class="client-item"><span class="client-name">Layer1</span></div>
-            <div class="client-item"><span class="client-name">Abstract</span></div>
-            <div class="client-item"><span class="client-name">Bi-Tap</span></div>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="problem-icon">01</div>
+                <h3>Startups Overbuy Software</h3>
+                <p>Your founders spend $12–$48K/month on tools they barely use. Each startup reinvents the wheel because you haven't built your own product stack.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">02</div>
+                <h3>Labs Products Get Left Behind</h3>
+                <p>VC firms build great Labs concepts, but then leave them in "nice-to-have" status. The result? Your own product sits idle while your startups pay for others.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">03</div>
+                <h3>You Deploy Capital, Not Solutions</h3>
+                <p>Your startups need more than cash. They need custom-built software that accelerates growth, reduces burn, and gives you a true edge.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">04</div>
+                <h3>The "Labs" Label Means Nothing</h3>
+                <p>Your VCs talk about "Labs" like it's the cure. But without a dedicated product, "Labs" becomes another meeting deck slide.</p>
+            </div>
         </div>
     </section>
 
     <div class="divider"></div>
 
-    <section class="contact-section" id="contact">
-        <div class="section-label">Contact</div>
-        <h2 style="font-size: clamp(28px, 4vw, 48px);">Ready to ascend your web3 project?</h2>
-        <p>Speak to your new marketing team today.</p>
-        <a href="mailto:contact@ascendmarketing.xyz" class="contact-email">contact@ascendmarketing.xyz</a>
+    <section class="solution-section" id="solution">
+        <div class="section-label">The Solution</div>
+        <h2 style="font-size: clamp(32px, 5vw, 56px);">Every VC Needs Their Own Labs Product.</h2>
+        <p>And <em>you</em> don't have to build it yourself.</p>
+
+        <div class="solution-card">
+            <h3><span>We Build Your Labs Product — You Deploy It.</span></h3>
+            <p>You get your own custom-built product. Your portfolio companies get the software they need. Your edge multiplies with every startup it touches.</p>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="features-grid" style="padding: 120px 40px; max-width: 1200px; margin: 0 auto;">
+        <div class="feature-card">
+            <div class="feature-number">01</div>
+            <h3>You Own The Product</h3>
+            <p>Your custom-built Labs product. Your logo. Your brand. Your edge. Deploy it across your entire portfolio and watch your startups grow faster.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-number">02</div>
+            <h3>Your Startups Use <em>Your</em> Solutions</h3>
+            <p>No more expensive SaaS subscriptions for your founders. Your Labs product delivers exactly what they need — built specifically for <em>your</em> portfolio.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-number">03</div>
+            <h3>Every VC Has One. You Should Too.</h3>
+            <p>Your VCs invest billions. Their Labs products are the difference between a good portfolio and a great one. We build it so your edge doesn't get left behind.</p>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="use-cases" id="use-cases">
+        <div class="section-label">Use Cases</div>
+        <h2 style="font-size: clamp(28px, 4vw, 48px);">What Your Labs Product Could Do</h2>
+        <p>Your Labs product doesn't have to be one-size-fits-all. It can be anything your portfolio needs to move faster.</p>
+
+        <div class="use-cases-grid">
+            <div class="use-case">
+                <div class="use-case-icon">📊</div>
+                <h3>Portfolio Analytics Dashboard</h3>
+                <p>Track metrics, KPIs, and growth across every startup in your portfolio. Your data. Your decisions.</p>
+            </div>
+            <div class="use-case">
+                <div class="use-case-icon">🔗</div>
+                <h3>Founder & Investor Matching</h3>
+                <p>Connect your portfolio companies with the right founders, advisors, and investors — automatically.</p>
+            </div>
+            <div class="use-case">
+                <div class="use-case-icon">🚀</div>
+                <h3>Growth Accelerator Tools</h3>
+                <p>Custom-built growth tools that help your startups scale faster, reduce burn, and hit milestones.</p>
+            </div>
+            <div class="use-case">
+                <div class="use-case-icon">💡</div>
+                <h3>Custom Solutions Per Portfolio</h3>
+                <p>Every startup has unique needs. Your Labs product can be tailored to deliver exactly what they need.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="how-it-works" id="how">
+        <div class="section-label">How It Works</div>
+        <h2 style="font-size: clamp(28px, 4vw, 48px);">From Idea To Deployed Product</h2>
+        <p>Building your Labs product is easier than you think.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>You Tell Us What You Need</h3>
+                    <p>Tell us about your portfolio. Your industry focus. Your biggest pain points. We'll design a Labs product that fits your exact needs.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>We Build Your Custom Product</h3>
+                    <p>We build your Labs product from scratch. Your branding. Your features. Your custom-built edge that your competitors will envy.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Your Startups Start Using It</h3>
+                    <p>Deploy your Labs product straight into your portfolio. Your startups get instant value. You get measurable growth across every company.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Your Edge Multiplies</h3>
+                    <p>Every startup that uses your Labs product gets more value. Your product grows. Your portfolio scales. Your edge compounds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="cta-section" id="contact">
+        <div class="section-label">Launch Your Lab</div>
+        <h2>Your VCs Need A Labs Product.<br>We Build It For You.</h2>
+        <p>Ready to give your portfolio the edge it needs? We'll build your custom Labs product — from concept to deployed solution.</p>
+        <a href="mailto:hello@the-vclab.com" class="cta-button">
+            Launch Your Lab
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
     </section>
 
     <footer class="footer">
-        <p>&copy; 2026 Ascend Marketing. All rights reserved.</p>
+        <p>&copy; 2026 The VC Lab. Every VC Needs One.</p>
     </footer>
 </body>
 </html>
